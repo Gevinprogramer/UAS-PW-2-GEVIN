@@ -1,0 +1,270 @@
+/* =========================================================
+   style.css - Tampilan Aplikasi Keuangan Pribadi
+   Bootstrap dipakai untuk grid & form, file ini untuk
+   tampilan khusus (warna, kartu, tombol, animasi).
+   ========================================================= */
+
+/* ---------- 1. Variabel warna (mudah diganti di satu tempat) ---------- */
+:root {
+    --bg: #0a0e1a;
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e8ecf5;
+    --muted: #8b95ad;
+    --primary: #7c6cff;
+    --primary-2: #4cc9f0;
+    --success: #2dd4a0;
+    --danger: #ff5d7a;
+    --radius: 18px;
+    --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* ---------- 2. Dasar halaman ---------- */
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background:
+        radial-gradient(900px 500px at 10% -10%, rgba(124, 108, 255, 0.25), transparent 60%),
+        radial-gradient(800px 500px at 100% 0%, rgba(76, 201, 240, 0.18), transparent 60%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+/* ---------- 3. Judul ---------- */
+.app-title {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff, var(--primary-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.app-subtitle {
+    color: var(--muted);
+}
+
+/* ---------- 4. Kartu kaca (glass) ---------- */
+.glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    animation: naik 0.6s var(--ease) both;
+}
+
+.glass-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+/* ---------- 5. Kartu ringkasan ---------- */
+.stat {
+    padding: 1.25rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+}
+
+.stat:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.stat::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--accent);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+.stat-in    { --accent: var(--success); }
+.stat-out   { --accent: var(--danger); }
+.stat-saldo { --accent: var(--primary); }
+
+/* ---------- 6. Form (menimpa gaya Bootstrap) ---------- */
+.form-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: var(--primary);
+    color: var(--text);
+    box-shadow: 0 0 0 4px rgba(124, 108, 255, 0.2);
+}
+
+.form-select option {
+    background: #151a2c;
+    color: var(--text);
+}
+
+/* ---------- 7. Tombol utama (smooth saat hover & klik) ---------- */
+.btn-premium {
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+    box-shadow: 0 8px 20px rgba(124, 108, 255, 0.35);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-position 0.5s var(--ease);
+}
+
+.btn-premium:hover {
+    color: #fff;
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(124, 108, 255, 0.5);
+}
+
+.btn-premium:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 4px 12px rgba(124, 108, 255, 0.4);
+}
+
+/* ---------- 8. Tombol hapus & reset ---------- */
+.btn-soft-danger {
+    color: var(--danger);
+    background: rgba(255, 93, 122, 0.1);
+    border: 1px solid rgba(255, 93, 122, 0.3);
+    border-radius: 10px;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+    transition: transform 0.2s var(--ease), background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.btn-soft-danger:hover {
+    color: #fff;
+    background: var(--danger);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(255, 93, 122, 0.35);
+}
+
+.btn-soft-danger:active {
+    transform: scale(0.95);
+}
+
+/* ---------- 9. Tabel ---------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text);
+    --bs-table-border-color: var(--border);
+    margin: 0;
+}
+
+.table thead th {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 1.25rem;
+}
+
+.table tbody td {
+    padding: 0.9rem 1.25rem;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color 0.25s;
+    animation: naik 0.5s var(--ease) both;
+}
+
+.table tbody tr:hover {
+    background-color: var(--surface-hover);
+}
+
+.empty {
+    color: var(--muted);
+    padding: 2rem 0;
+}
+
+/* ---------- 10. Badge jenis transaksi ---------- */
+.badge-jenis {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-pemasukan {
+    color: var(--success);
+    background: rgba(45, 212, 160, 0.14);
+}
+
+.badge-pengeluaran {
+    color: var(--danger);
+    background: rgba(255, 93, 122, 0.14);
+}
+
+/* ---------- 11. Pesan (alert) ---------- */
+.pesan {
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    animation: turun 0.5s var(--ease) both;
+}
+
+.pesan-success { border-color: rgba(45, 212, 160, 0.5); color: var(--success); }
+.pesan-danger  { border-color: rgba(255, 93, 122, 0.5); color: var(--danger); }
+.pesan-warning { border-color: rgba(255, 193, 7, 0.5);  color: #ffc107; }
+
+/* ---------- 12. Animasi ---------- */
+@keyframes naik {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes turun {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
